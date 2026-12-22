@@ -15,6 +15,8 @@ progressive web app (PWA) and playable offline.
 | `manifest.webmanifest` | App name, icons, fullscreen landscape mode |
 | `sw.js` | Service worker: offline play, 3D library and font caching |
 | `vendor/three.min.js` | Three.js r128 for the 3D garage (MIT, see `vendor/three-LICENSE.txt`) |
+| `assets/` | Game-ready images (compressed), loaded by `index.html` |
+| `art/` | Original art from ChatGPT and the prompt pack (`PROMPTS.md`); not deployed |
 | `icons/` | App icons (192, 512, maskable, Apple touch) |
 | `.github/workflows/pages.yml` | Deploys to GitHub Pages on every push to `main` |
 | `_headers` | Cache rules if you host on Netlify or Cloudflare Pages instead |

@@ -1,7 +1,7 @@
 // Starzoom Racing League service worker: offline app shell, 3D library and cached fonts.
 // Bump CACHE when you ship a new version so players get the update.
-const CACHE = 'starzoom-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js',
+const CACHE = 'starzoom-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js', './assets/logo.webp',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
