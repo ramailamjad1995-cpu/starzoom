@@ -1,11 +1,11 @@
-# Space Racing League
+# Starzoom Racing League
 
 A colourful space racer for kids and families: 50 tracks across 5 worlds, a 3D garage,
 paint jobs, upgrades, daily gifts and missions. (Moving from the old candy look to a space-age
 star fighter look; see `art/PROMPTS.md`.) One HTML file, installable as a
 progressive web app (PWA) and playable offline.
 
-**Play:** https://ramailamjad1995-cpu.github.io/space-racing-league/
+**Play:** https://ramailamjad1995-cpu.github.io/starzoom/
 
 ## Files
 
@@ -45,7 +45,7 @@ PWAs need HTTPS; every host above provides it.
 
 ## Releasing an update
 
-1. Bump `CACHE` in `sw.js` (e.g. `srl-v2`) and `VERSION` in `index.html`.
+1. Bump `CACHE` in `sw.js` (e.g. `starzoom-v2`) and `VERSION` in `index.html`.
 2. Commit and push to `main`.
 3. Players get the new version on their next launch (the page is fetched network-first).
 

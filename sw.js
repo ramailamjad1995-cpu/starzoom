@@ -1,6 +1,6 @@
-// Space Racing League service worker: offline app shell, 3D library and cached fonts.
+// Starzoom Racing League service worker: offline app shell, 3D library and cached fonts.
 // Bump CACHE when you ship a new version so players get the update.
-const CACHE = 'srl-v1';
+const CACHE = 'starzoom-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
