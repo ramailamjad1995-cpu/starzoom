@@ -1,6 +1,6 @@
 // Starzoom Racing League service worker: offline app shell, images and cached fonts.
 // Bump CACHE when you ship a new version so players get the update.
-const CACHE = 'starzoom-v3';
+const CACHE = 'starzoom-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/logo.webp', './assets/k_splash.webp',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
