@@ -1,7 +1,7 @@
-// Starzoom Racing League service worker: offline app shell, 3D library and cached fonts.
+// Starzoom Racing League service worker: offline app shell, images and cached fonts.
 // Bump CACHE when you ship a new version so players get the update.
-const CACHE = 'starzoom-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './vendor/three.min.js', './assets/logo.webp',
+const CACHE = 'starzoom-v3';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './assets/logo.webp', './assets/k_splash.webp',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -23,7 +23,11 @@ self.addEventListener('fetch', e => {
         .catch(() => caches.match('./index.html')));
       return;
     }
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    // images and other files: cached copy first, else fetch and keep a copy for offline play
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return res;
+    })));
     return;
   }
   // Google Fonts: cache on first use so the font works offline
