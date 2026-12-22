@@ -45,6 +45,8 @@ button:disabled{background:linear-gradient(#eee,#cfc8d8);color:#8f86a0;cursor:no
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
 .center{justify-content:center}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.card>.top:first-child{position:sticky;top:-20px;z-index:3;margin:-20px -22px 0;padding:12px 22px 10px;background:linear-gradient(#fffafd 80%,rgba(255,250,253,0))}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));column-gap:24px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cr{font-size:20px;font-weight:700;background:linear-gradient(#5a1fb0,#3b0f80);color:#ffe066;padding:3px 14px 3px 8px;border-radius:999px;border:3px solid #fff;box-shadow:0 4px 0 #2a0a60;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .cr.gem{color:#aef9ff}
@@ -163,12 +165,15 @@ button:disabled{background:linear-gradient(#eee,#cfc8d8);color:#8f86a0;cursor:no
 #modal .lock svg{width:72px;height:72px}
 .fly{position:fixed;z-index:9;pointer-events:none;transition:transform .75s cubic-bezier(.55,-.35,.65,1),opacity .2s .65s}
 /* race controls */
-#tz{position:fixed;inset:0;display:none;touch-action:none}
-#tz div{position:absolute;top:0;bottom:0;width:50%}
-#zl{left:0}#zr{right:0}
-#bst{position:fixed;right:calc(16px + var(--sar));bottom:calc(16px + var(--sab));width:100px;height:100px;padding:0;font-size:17px;display:none;touch-action:none;opacity:.9;z-index:3}
-#brk{position:fixed;right:calc(130px + var(--sar));bottom:calc(20px + var(--sab));width:64px;height:64px;padding:0;font-size:13px;display:none;touch-action:none;opacity:.75;z-index:3}
-body.racing.touch #tz,body.racing.touch #bst,body.racing.touch #brk{display:block}
+#joy{position:fixed;right:0;bottom:0;width:min(46vw,300px);height:min(48vh,200px);display:none;touch-action:none;z-index:3}
+#joy .trk{position:absolute;right:calc(20px + var(--sar));bottom:calc(22px + var(--sab));width:190px;height:66px;border-radius:999px;background:rgba(58,18,120,.45);border:3px solid rgba(255,255,255,.85);box-shadow:inset 0 3px 8px rgba(0,0,0,.25)}
+#joy .trk::before,#joy .trk::after{position:absolute;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.8);font-size:20px;font-weight:700}
+#joy .trk::before{content:"◀";left:14px}#joy .trk::after{content:"▶";right:14px}
+#joy .knob{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd0ea 45%,#ff4f9a);border:4px solid #fff;box-shadow:0 5px 0 #c01d63,0 8px 14px rgba(40,0,80,.35)}
+#joy.on .knob{transition:none}#joy:not(.on) .knob{transition:transform .15s}
+#bst{position:fixed;left:calc(20px + var(--sal));bottom:calc(20px + var(--sab));width:104px;height:104px;padding:0;font-size:18px;display:none;touch-action:none;opacity:.92;z-index:3}
+#bst.on{transform:scale(.93);box-shadow:0 1px 0 #c66a00}
+body.racing.touch #joy,body.racing.touch #bst{display:block}
 #hudbtn{position:fixed;top:calc(8px + var(--sat));right:calc(8px + var(--sar));display:none;z-index:4}
 body.racing #hudbtn{display:flex}
 #hudbtn button{min-height:46px;min-width:46px;padding:0 12px;font-size:16px}
@@ -179,8 +184,7 @@ body.racing #hudbtn{display:flex}
 <canvas id="cv" aria-label="Race view"></canvas>
 <div id="ui"><div class="splash"><h1 class="logo">Sprinkle Star<br><span>Racers</span></h1><div class="load"><i></i></div></div></div>
 <div id="modal" role="dialog" aria-modal="true"></div>
-<div id="tz"><div id="zl"></div><div id="zr"></div></div>
-<button id="brk" class="alt" aria-label="Brake">STOP</button>
+<div id="joy" aria-label="Steering"><div class="trk"><div class="knob"></div></div></div>
 <button id="bst" class="gold">BOOST</button>
 <div id="hudbtn"><button id="pbtn" class="alt" aria-label="Pause">II</button></div>
 <div id="rot"></div>
@@ -217,7 +221,7 @@ en:{loading:'Loading…',tap:'Tap to play',map:'Map',garage:'Garage',settings:'S
  paused:'Paused',resume:'Keep racing',quitNote:'Quitting earns no coins.',retry:'Retry',nextT:'Next track!',
  close:'So close!',youWon:'You won!',worldClear:'World cleared!',champ:'Super champion!',champL:'You beat every world! 5,000 bonus coins!',upTip:'Upgrade your pod in the Garage to go faster!',
  levelUp:'Level up!',coinsN:'+{n}',
- tut1:'Hold the LEFT or RIGHT side to steer',tut1k:'Use ← → to steer',tut2:'Tap BOOST for a speed burst!',tut2k:'Press SPACE to boost!',tut3:'Grab stars to refill your boost',tut4:'Drive over glowing pads to zoom!',
+ tut1:'Slide the joystick to steer',tut1k:'Use ← → to steer',tut2:'Tap BOOST for a speed burst!',tut2k:'Press SPACE to boost!',tut3:'Grab stars to refill your boost',tut4:'Drive over glowing pads to zoom!',
  m_race:'Finish {n} races',m_win:'Win {n} races',m_stars:'Collect {n} stars',m_boost:'Boost {n} times',m_pads:'Hit {n} boost pads',m_clean:'Finish a race with no bonks',m_mstars:'Earn {n} map stars',
  rotate:'Turn your phone sideways to race',hint:'← → steer · Space boost · ↓ brake',
  go:'GO!',lap:'LAP {n}',final:'FINAL LAP!',win:'YOU WIN!',bonk:'BONK!',passed:'PASSED!',lead:'IN THE LEAD!',pad:'ZOOM!',mapL:'MAP',placeL:'PLACE',lapL:'LAP',offroad:'BACK ON THE ROAD!',boostL:'BOOST!',brake:'STOP',boost:'BOOST',sec:'{n} s',
@@ -233,7 +237,7 @@ fr:{loading:'Chargement…',tap:'Touchez pour jouer',map:'Carte',garage:'Garage'
  paused:'Pause',resume:'Continuer',quitNote:'Quitter ne rapporte pas de pièces.',retry:'Rejouer',nextT:'Circuit suivant !',
  close:'Presque !',youWon:'Tu as gagné !',worldClear:'Monde terminé !',champ:'Super champion !',champL:'Tu as battu tous les mondes ! 5 000 pièces bonus !',upTip:'Améliore ton pod au garage pour aller plus vite !',
  levelUp:'Niveau supérieur !',coinsN:'+{n}',
- tut1:'Appuie à GAUCHE ou à DROITE pour tourner',tut1k:'Utilise ← → pour tourner',tut2:'Touche BOOST pour accélérer !',tut2k:'Appuie sur ESPACE pour le boost !',tut3:'Attrape les étoiles pour recharger le boost',tut4:'Passe sur les dalles brillantes pour foncer !',
+ tut1:'Fais glisser le joystick pour tourner',tut1k:'Utilise ← → pour tourner',tut2:'Touche BOOST pour accélérer !',tut2k:'Appuie sur ESPACE pour le boost !',tut3:'Attrape les étoiles pour recharger le boost',tut4:'Passe sur les dalles brillantes pour foncer !',
  m_race:'Termine {n} courses',m_win:'Gagne {n} courses',m_stars:'Attrape {n} étoiles',m_boost:'Utilise le boost {n} fois',m_pads:'Passe sur {n} dalles boost',m_clean:'Termine une course sans bonk',m_mstars:'Gagne {n} étoiles de carte',
  rotate:'Tourne ton téléphone pour courir',hint:'← → tourner · Espace boost · ↓ freiner',
  go:'GO !',lap:'TOUR {n}',final:'DERNIER TOUR !',win:'GAGNÉ !',bonk:'BONK !',passed:'DÉPASSÉ !',lead:'EN TÊTE !',pad:'ZOOM !',mapL:'CARTE',placeL:'PLACE',lapL:'TOUR',offroad:'RETOUR SUR LA ROUTE !',boostL:'BOOST !',brake:'STOP',boost:'BOOST',sec:'{n} s',
@@ -249,7 +253,7 @@ es:{loading:'Cargando…',tap:'Toca para jugar',map:'Mapa',garage:'Garaje',setti
  paused:'Pausa',resume:'Seguir corriendo',quitNote:'Si sales no ganas monedas.',retry:'Reintentar',nextT:'¡Siguiente pista!',
  close:'¡Casi!',youWon:'¡Ganaste!',worldClear:'¡Mundo completado!',champ:'¡Súper campeón!',champL:'¡Venciste todos los mundos! ¡5.000 monedas extra!',upTip:'¡Mejora tu pod en el garaje para ir más rápido!',
  levelUp:'¡Subiste de nivel!',coinsN:'+{n}',
- tut1:'Mantén el lado IZQUIERDO o DERECHO para girar',tut1k:'Usa ← → para girar',tut2:'¡Toca TURBO para acelerar!',tut2k:'¡Pulsa ESPACIO para el turbo!',tut3:'Atrapa estrellas para recargar el turbo',tut4:'¡Pasa por las placas brillantes para volar!',
+ tut1:'Desliza el joystick para girar',tut1k:'Usa ← → para girar',tut2:'¡Toca TURBO para acelerar!',tut2k:'¡Pulsa ESPACIO para el turbo!',tut3:'Atrapa estrellas para recargar el turbo',tut4:'¡Pasa por las placas brillantes para volar!',
  m_race:'Termina {n} carreras',m_win:'Gana {n} carreras',m_stars:'Atrapa {n} estrellas',m_boost:'Usa el turbo {n} veces',m_pads:'Pasa por {n} placas turbo',m_clean:'Termina una carrera sin choques',m_mstars:'Gana {n} estrellas del mapa',
  rotate:'Gira el teléfono para correr',hint:'← → girar · Espacio turbo · ↓ frenar',
  go:'¡YA!',lap:'VUELTA {n}',final:'¡ÚLTIMA VUELTA!',win:'¡GANASTE!',bonk:'¡BONK!',passed:'¡ADELANTADO!',lead:'¡EN CABEZA!',pad:'¡ZOOM!',mapL:'MAPA',placeL:'PUESTO',lapL:'VUELTA',offroad:'¡VUELVE A LA PISTA!',boostL:'¡TURBO!',brake:'ALTO',boost:'TURBO',sec:'{n} s',
@@ -265,7 +269,7 @@ de:{loading:'Lädt…',tap:'Tippen zum Spielen',map:'Karte',garage:'Garage',sett
  paused:'Pause',resume:'Weiterfahren',quitNote:'Beim Aufhören gibt es keine Münzen.',retry:'Nochmal',nextT:'Nächste Strecke!',
  close:'Knapp daneben!',youWon:'Gewonnen!',worldClear:'Welt geschafft!',champ:'Super-Champion!',champL:'Du hast alle Welten besiegt! 5.000 Bonusmünzen!',upTip:'Verbessere deinen Pod in der Garage, um schneller zu sein!',
  levelUp:'Level aufgestiegen!',coinsN:'+{n}',
- tut1:'Halte LINKS oder RECHTS zum Lenken',tut1k:'Lenke mit ← →',tut2:'Tippe auf BOOST für mehr Tempo!',tut2k:'Drück die LEERTASTE für Boost!',tut3:'Sammle Sterne, um den Boost aufzuladen',tut4:'Fahr über leuchtende Felder zum Düsen!',
+ tut1:'Schieb den Joystick zum Lenken',tut1k:'Lenke mit ← →',tut2:'Tippe auf BOOST für mehr Tempo!',tut2k:'Drück die LEERTASTE für Boost!',tut3:'Sammle Sterne, um den Boost aufzuladen',tut4:'Fahr über leuchtende Felder zum Düsen!',
  m_race:'Beende {n} Rennen',m_win:'Gewinne {n} Rennen',m_stars:'Sammle {n} Sterne',m_boost:'Nutze {n}-mal Boost',m_pads:'Fahr über {n} Boost-Felder',m_clean:'Beende ein Rennen ohne Bonk',m_mstars:'Hol {n} Kartensterne',
  rotate:'Dreh dein Handy quer zum Fahren',hint:'← → lenken · Leertaste Boost · ↓ bremsen',
  go:'LOS!',lap:'RUNDE {n}',final:'LETZTE RUNDE!',win:'SIEG!',bonk:'BONK!',passed:'ÜBERHOLT!',lead:'IN FÜHRUNG!',pad:'ZOOM!',mapL:'KARTE',placeL:'PLATZ',lapL:'RUNDE',offroad:'ZURÜCK AUF DIE STRECKE!',boostL:'BOOST!',brake:'STOPP',boost:'BOOST',sec:'{n} s',
@@ -645,8 +649,8 @@ function update(dt){
  const zPrev=P.pos+PZ;
  if(live){R.t+=dt;
   const dx=dt*2*Math.min(1,sp*1.6)*sh.hand;
-  if(keys.L)P.x-=dx;if(keys.R)P.x+=dx;
-  P.steer=lerp(P.steer,(keys.R?1:0)-(keys.L?1:0),dt*8);
+  const sIn=JOY.on?JOY.x:(keys.R?1:0)-(keys.L?1:0);P.x+=dx*sIn;
+  P.steer=lerp(P.steer,sIn,dt*8);
   P.x-=dx/sh.hand*sp*ps.curve*.3;
   const wasB=P.boosting;P.boosting=keys.B&&P.boost>0?1:0;if(P.boosting&&!wasB){sfx.zap();R.boosts++;hap(25)}
   if(P.boosting){P.boost=Math.max(0,P.boost-dt*DRAIN/sh.bst);maxS*=sh.bpow}else P.boost=Math.min(1,P.boost+dt*.075*sh.bst);
@@ -828,8 +832,8 @@ function hud(now){const sh=R.sh,blink=(now/220|0)%2;ctx.save();ctx.textBaseline=
  panel(W/2-46,8,92,24);txt(fmtT(R.t),W/2,25,14,'#ffffff','center');
  panel(W-130,62,122,58);const mx=W-69,my=91,sc=.85;ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3;ctx.lineJoin='round';ctx.beginPath();K.mini.forEach((p,i)=>i?ctx.lineTo(mx+p[0]*sc,my+p[1]*sc*1.1):ctx.moveTo(mx+p[0]*sc,my+p[1]*sc*1.1));ctx.closePath();ctx.stroke();
  const mp=z=>{const p=K.mini[Math.floor(z/SEG/4)%K.mini.length];return[mx+p[0]*sc,my+p[1]*sc*1.1]};R.cars.forEach(c=>{const[a,b]=mp(c.z);circ(ctx,a,b,3.2,c.col)});{const[a,b]=mp(P.pos+PZ);star5(ctx,a,b,blink?7:6,'#ffffff')}
- panel(8,H-60,150,52);txt(String(kmh(P.speed)),18,H-26,30,P.boosting||P.padT>0?'#5ef2ff':'#ffffff');txt('km/h',112,H-26,12,'#ffd6ef','center',500);
- ctx.fillStyle='rgba(255,255,255,.18)';rr(ctx,18,H-20,130,7,3);ctx.fill();ctx.fillStyle=P.boost>.25?'#5ef2ff':(blink?'#ff4f9a':'#a02060');rr(ctx,18,H-20,Math.max(5,130*P.boost),7,3);ctx.fill();
+ panel(8,98,150,50);txt(String(kmh(P.speed)),18,130,28,P.boosting||P.padT>0?'#5ef2ff':'#ffffff');txt('km/h',112,130,12,'#ffd6ef','center',500);
+ ctx.fillStyle='rgba(255,255,255,.18)';rr(ctx,18,136,130,7,3);ctx.fill();ctx.fillStyle=P.boost>.25?'#5ef2ff':(blink?'#ff4f9a':'#a02060');rr(ctx,18,136,Math.max(5,130*P.boost),7,3);ctx.fill();
  if(Math.abs(P.x)>1&&mode==='race'&&blink){ctx.font=F(700,16);ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.strokeText(tr('offroad'),W/2,H-82);ctx.fillStyle='#ff4f9a';ctx.fillText(tr('offroad'),W/2,H-82)}
  ctx.restore()}
 function bubble(s,y){ctx.font=F(700,16);const w=Math.min(W-40,ctx.measureText(s).width+36);ctx.fillStyle='rgba(255,255,255,.95)';rr(ctx,W/2-w/2,y-22,w,34,17);ctx.fill();ctx.strokeStyle='#ff4f9a';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#5a1fb0';ctx.textAlign='center';ctx.fillText(s,W/2,y+1,w-24)}
@@ -986,18 +990,18 @@ function showShop(){screen('shop');const EX=[[10,800],[50,4500],[120,12000]],PK=
  $('back').onclick=()=>{sfx.pop();showHome()}}
 function showSettings(){screen('settings');
  const tog=(id,v)=>`<button class="tog" id="${id}" aria-pressed="${!!v}">${v?tr('on'):tr('off')}</button>`;
- ui.innerHTML=`<div class="card settings"><div class="top">${backBtn()}</div><h2 style="margin-top:10px">${tr('settings')}</h2>
- <div class="set"><span>${tr('sound')}</span>${tog('ss',S.snd)}</div><div class="set"><span>${tr('music')}</span>${tog('sm',S.mus)}</div>
- <div class="set"><span>${tr('effects')}</span>${tog('sf',S.fx)}</div><div class="set"><span>${tr('haptics')}</span>${tog('sh',S.hap)}</div>
+ ui.innerHTML=`<div class="card settings"><div class="top">${backBtn()}</div><h2 style="margin-top:6px">${tr('settings')}</h2>
+ <div class="setgrid"><div class="set"><span>${tr('sound')}</span>${tog('ss',S.snd)}</div><div class="set"><span>${tr('music')}</span>${tog('sm',S.mus)}</div>
+ <div class="set"><span>${tr('effects')}</span>${tog('sf',S.fx)}</div><div class="set"><span>${tr('haptics')}</span>${tog('sh',S.hap)}</div></div>
  <div class="set"><span>${tr('camera')}</span><span class="seg"><button class="alt" data-c="behind" aria-pressed="${S.cam!=='cockpit'}">${tr('behind')}</button><button class="alt" data-c="cockpit" aria-pressed="${S.cam==='cockpit'}">${tr('cockpitL')}</button></span></div>
  <div class="set" style="border:0;padding-bottom:0"><span>${tr('lang')}</span></div>
  <div class="langs">${Object.entries(LANGS).map(([k,v])=>`<button class="alt" data-l="${k}" aria-pressed="${S.lang==k}" lang="${k}">${v}</button>`).join('')}</div></div>`;
- [['ss','snd'],['sm','mus'],['sf','fx'],['sh','hap']].forEach(([id,k])=>$(id).onclick=()=>{S[k]=S[k]?0:1;save();applyAudio();sfx.pop();hap(20);showSettings();$(id).focus()});
- ui.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.cam=b.dataset.c;save();sfx.pop();showSettings();ui.querySelector(`[data-c="${S.cam}"]`).focus()});
- ui.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();sfx.pop();showSettings();ui.querySelector(`[data-l="${S.lang}"]`).focus()});
+ [['ss','snd'],['sm','mus'],['sf','fx'],['sh','hap']].forEach(([id,k])=>$(id).onclick=()=>{S[k]=S[k]?0:1;save();applyAudio();sfx.pop();hap(20);const b=$(id);b.setAttribute('aria-pressed',!!S[k]);b.textContent=S[k]?tr('on'):tr('off')});
+ ui.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.cam=b.dataset.c;save();sfx.pop();ui.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===S.cam))});
+ ui.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(S.lang===b.dataset.l)return;S.lang=b.dataset.l;save();sfx.pop();const card=ui.querySelector('.card'),y=card.scrollTop;showSettings();const c2=ui.querySelector('.card');c2.style.animation='none';c2.scrollTop=y});
  $('back').onclick=()=>{sfx.pop();showHome()}}
 function startRace(w,t){audioInit();ui.innerHTML='';md.className='';mode='race';S.mw=w;demoId=-1;document.body.classList.add('racing');
- $('bst').textContent=tr('boost');$('brk').textContent=tr('brake');$('rot').textContent=tr('rotate');for(const k in keys)keys[k]=0;
+ $('bst').textContent=tr('boost');$('rot').textContent=tr('rotate');for(const k in keys)keys[k]=0;joyReset();
  R.sh=ship();setupWorld(tdef(w,t),1);setSong(STAGES[w].song);engineOn()}
 function showResults(){engineOff();screen('results',0);const r=R.result,d=r.d,total=r.earned+r.starC;
  const next=r.won?(d.t<9?[d.w,d.t+1]:d.w<4?[d.w+1,0]:null):null;
@@ -1016,7 +1020,7 @@ function showResults(){engineOff();screen('results',0);const r=R.result,d=r.d,to
  setTimeout(()=>{if(!cn.isConnected)return;fly($('prz'),'.coinc',8);if(r.gems)fly($('prz'),'.cr.gem',4,1);for(let i=0;i<5;i++)sfx.coin(.3+i*.1);setTimeout(refreshChips,900)},1300);
  if(next)$('nx').onclick=()=>startRace(next[0],next[1]);$('rt').onclick=()=>startRace(d.w,d.t);
  $('gar').onclick=()=>{sfx.whoosh();showGarage()};$('hub').onclick=()=>{sfx.pop();showHome()};($('nx')||$('rt')).focus()}
-function pause(){if(mode!=='race'||R.done)return;mode='pause';engineSet(0,0);duck(1);sfx.pop();for(const k in keys)keys[k]=0;
+function pause(){if(mode!=='race'||R.done)return;mode='pause';engineSet(0,0);duck(1);sfx.pop();for(const k in keys)keys[k]=0;joyReset();$('bst').classList.remove('on');
  ui.innerHTML=`<div class="card" style="width:min(440px,100%);text-align:center"><h2>${tr('paused')}</h2><div class="row center"><button id="res">${tr('resume')}</button><button id="rt" class="alt">${tr('retry')}</button><button id="quit" class="alt">${tr('home')}</button></div><p class="note">${tr('quitNote')}</p></div>`;
  $('res').onclick=resume;$('rt').onclick=()=>{duck(0);engineOff();startRace(K.def.w,K.def.t)};$('quit').onclick=()=>{duck(0);engineOff();showHome()};$('res').focus()}
 function resume(){if(mode!=='pause')return;ui.innerHTML='';mode='race';sfx.pop();duck(0)}
@@ -1031,13 +1035,14 @@ addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 addEventListener('touchstart',()=>{touchMode=1;document.body.classList.add('touch')},{passive:true});
-const PTR=new Map(),tz=$('tz');
-const steerKeys=()=>{keys.L=0;keys.R=0;for(const s of PTR.values())keys[s]=1};
-tz.addEventListener('pointerdown',e=>{e.preventDefault();tz.setPointerCapture?.(e.pointerId);PTR.set(e.pointerId,e.clientX<innerWidth/2?'L':'R');steerKeys()});
-tz.addEventListener('pointermove',e=>{if(PTR.has(e.pointerId)){PTR.set(e.pointerId,e.clientX<innerWidth/2?'L':'R');steerKeys()}});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>tz.addEventListener(ev,e=>{PTR.delete(e.pointerId);steerKeys()}));
-[['bst','B'],['brk','D']].forEach(([id,k])=>{const b=$(id),on=e=>{e.preventDefault();keys[k]=1},off=e=>{e.preventDefault();keys[k]=0};
- b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault())});
+const JOY={on:0,x:0,id:null,cx:0},joy=$('joy'),jknob=joy.querySelector('.knob'),JR=70;
+function joyReset(){JOY.on=0;JOY.x=0;JOY.id=null;joy.classList.remove('on');jknob.style.transform=''}
+function joyMove(e){const dx=clamp(e.clientX-JOY.cx,-JR,JR),v=dx/JR;JOY.x=Math.abs(v)<.1?0:clamp((Math.abs(v)-.1)/.9,0,1)*Math.sign(v);jknob.style.transform=`translateX(${dx}px)`}
+joy.addEventListener('pointerdown',e=>{e.preventDefault();if(JOY.id!==null)return;joy.setPointerCapture?.(e.pointerId);const r=joy.querySelector('.trk').getBoundingClientRect();JOY.cx=r.left+r.width/2;JOY.id=e.pointerId;JOY.on=1;joy.classList.add('on');joyMove(e)});
+joy.addEventListener('pointermove',e=>{if(e.pointerId===JOY.id)joyMove(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>joy.addEventListener(ev,e=>{if(e.pointerId===JOY.id)joyReset()}));
+{const b=$('bst'),on=e=>{e.preventDefault();keys.B=1;b.classList.add('on')},off=e=>{e.preventDefault();keys.B=0;b.classList.remove('on')};
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault())}
 $('pbtn').onclick=pause;
 
 /* ---------------- loop + splash ---------------- */
@@ -1056,8 +1061,8 @@ async function start(d){restore(d);ensureMis();document.documentElement.lang=S.l
  if(await three){try{G.three=initThree()}catch(e){G.three=null}}prog(1);
  await wait(Math.max(0,2400-(performance.now()-t0)));
  const lt=$('lt');lt.outerHTML=`<button id="tap" class="gold" style="font-size:24px;min-height:62px">${tr('tap')}</button>`;
- $('tap').focus();$('tap').onclick=()=>{audioInit();sfx.go();if(!S.races)startRace(0,0);else showHome()}}
-const VERSION='1.0.0';
+ $('tap').focus();$('tap').onclick=()=>{audioInit();sfx.go();showHome()}}
+const VERSION='1.1.0';
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
