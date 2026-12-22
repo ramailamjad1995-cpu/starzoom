@@ -1,7 +1,7 @@
 {
-  "name": "Sprinkle Star Racers",
-  "short_name": "Sprinkle Racers",
-  "description": "Race candy pods through 50 tracks in 5 sweet worlds!",
+  "name": "Space Racing League",
+  "short_name": "Space Racing",
+  "description": "Race star fighters through 50 tracks across 5 worlds!",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

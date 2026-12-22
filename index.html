@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Sprinkle Racers">
-<title>Sprinkle Star Racers</title>
+<meta name="apple-mobile-web-app-title" content="Space Racing">
+<title>Space Racing League</title>
 <meta name="claude:search" content="A bright, candy-coloured pod racing game for kids and families with a chase camera behind your pod. Race 50 tracks across 5 worlds (cookie dunes, bubblegum city, gummy jungle, ice cream peaks, starlight space), earn 3 stars per track, beat world bosses, paint and upgrade 9 pods in a 3D garage, unlock legend pods with gems, and collect daily gifts, missions and star chests. Touch steering, boost pads, tunnels and narrow roads, in English, French, Spanish or German, like a pseudo-3D arcade kart racer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
@@ -197,7 +197,7 @@ body.racing #hudbtn{display:flex}
 @media (prefers-reduced-motion:reduce){button,.load i,.bar>i,.fly{transition:none}.card,.node.cur .ball,.dot,.dayt.now,.rstars svg.pop{animation:none}}
 </style></head><body>
 <canvas id="cv" aria-label="Race view"></canvas>
-<div id="ui"><div class="splash"><h1 class="logo">Sprinkle Star<br><span>Racers</span></h1><div class="load"><i></i></div></div></div>
+<div id="ui"><div class="splash"><h1 class="logo">Space Racing<br><span>League</span></h1><div class="load"><i></i></div></div></div>
 <div id="modal" role="dialog" aria-modal="true"></div>
 <div id="joy" aria-label="Steering"><div class="trk"><div class="knob"></div></div></div>
 <button id="bst" class="gold">BOOST</button>
@@ -941,7 +941,7 @@ const ib=(id,cls,icon,label,dot)=>`<div class="ibw"><button class="ib ${cls}" id
 function showHome(){screen('home');ensureMis();const nt=nextTarget();
  ui.innerHTML=`<div class="scr hub"><div class="tb"><span class="lvl"><b>${S.lvl}</b><span class="xpb"><i style="width:${Math.round(S.xp/xpNeed(S.lvl)*100)}%"></i></span></span><span class="grow"></span>${chips()}</div>
  <div class="hmid"><div class="side">${ib('dly','pink',IC.cal,tr('daily'),dailyReady())}${ib('mis','violet',IC.list,tr('missions'),misReady())}${ib('chs','gold',IC.chest,Math.min(S.chest,10)+'/10',chestReady())}</div>
- <div class="hcen"><h1 class="logo">Sprinkle Star<br><span>Racers</span></h1><button id="play" class="playb">${tr('play')}<small>${tr('playW',{w:nt[0]+1,t:nt[1]+1})}</small></button></div><div></div></div>
+ <div class="hcen"><h1 class="logo">Space Racing<br><span>League</span></h1><button id="play" class="playb">${tr('play')}<small>${tr('playW',{w:nt[0]+1,t:nt[1]+1})}</small></button></div><div></div></div>
  <div class="hrow"><button id="hm" class="alt">${tr('map')}</button><button id="hg" class="gold">${tr('garage')}</button><button id="hsh" class="pink">${tr('shop')}</button><button id="hs" class="blue">${tr('settings')}</button></div></div>`;
  $('play').onclick=()=>{sfx.go();startRace(nt[0],nt[1])};
  $('hm').onclick=()=>{sfx.whoosh();showMap(nt[0])};$('hg').onclick=()=>{sfx.whoosh();showGarage()};$('hsh').onclick=()=>{sfx.whoosh();showShop()};$('hs').onclick=()=>{sfx.whoosh();showSettings()};
@@ -1065,7 +1065,7 @@ function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;
  if(K&&mode!=='pause')while(acc>=STEP){update(STEP);acc-=STEP}else acc=0;
  render(now);requestAnimationFrame(frame)}
 async function start(d){restore(d);ensureMis();document.documentElement.lang=S.lang;requestAnimationFrame(frame);
- ui.innerHTML=`<div class="splash"><h1 class="logo">Sprinkle Star<br><span>Racers</span></h1><div class="load"><i id="lb"></i></div><span class="pill" id="lt">${tr('loading')}</span></div>`;
+ ui.innerHTML=`<div class="splash"><h1 class="logo">Space Racing<br><span>League</span></h1><div class="load"><i id="lb"></i></div><span class="pill" id="lt">${tr('loading')}</span></div>`;
  const prog=p=>{const b=$('lb');if(b)b.style.width=Math.round(p*100)+'%'},t0=performance.now();
  const three=loadThree();
  await Promise.race([document.fonts?.load?.('700 20px Fredoka'),wait(1500)]).catch(()=>{});prog(.12);await wait(60);
@@ -1076,7 +1076,7 @@ async function start(d){restore(d);ensureMis();document.documentElement.lang=S.l
  await wait(Math.max(0,2400-(performance.now()-t0)));
  const lt=$('lt');lt.outerHTML=`<button id="tap" class="gold" style="font-size:24px;min-height:62px">${tr('tap')}</button>`;
  $('tap').focus();$('tap').onclick=()=>{audioInit();sfx.go();showHome()}}
-const VERSION='1.2.0';
+const VERSION='1.3.0';
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
