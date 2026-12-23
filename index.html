@@ -472,7 +472,7 @@ const NW=3,NT=3,sname=i=>L().stages[i];
 const TOD=['day','day','sunset','day','night','sunset','day','night','sunset','day'];
 function tdef(w,t){const n=w*NT+t,st=STAGES[n],r=rng(st.seed*131+5),boss=t==NT-1,sprint=!!st.sprint;
  return{w,t,s:n,id:n,boss,sprint,laps:sprint?1:LAPS,seed:st.seed*1000+37,curvy:st.curvy,hilly:st.hilly,tod:st.tod||'day',mirror:n%2==1,pads:2+(r()*3|0),wx:!!st.wx,
-  lead:Math.round(8800+n*620+(boss?250:0))}}
+  lead:Math.round(8800+n*540+(boss?250:0))}}
 const PAY=[400,260,200,160,130,110],LAPS=3,FIELD=[1,.97,.94,.91,.88],AIP=[5,1,7,4,8];
 const DAILY=[{c:100},{c:150},{g:5},{c:250},{c:300},{g:10},{c:500,g:15}];
 const MPOOL=[{id:'race',n:3,c:150},{id:'win',n:2,c:250},{id:'stars',n:40,g:3},{id:'boost',n:8,c:150},{id:'pads',n:10,c:200},{id:'clean',n:1,g:3},{id:'mstars',n:3,c:200}];
@@ -898,6 +898,7 @@ function update(dt){
   const wasB=P.boosting;P.boosting=keys.B&&P.spin<=0&&(P.buffB>0||(wasB?P.boost>0:P.boost>=BMIN))?1:0;if(P.boosting&&!wasB){sfx.zap();R.boosts++;hap(25)}
   if(P.boosting){if(!(P.buffB>0))P.boost=Math.max(0,P.boost-dt*DRAIN/sh.bst);maxS*=sh.bpow}else P.boost=Math.min(1,P.boost+dt*.075*sh.bst);
   if(P.padT>0)maxS*=1.15;
+  if(R.rank>=3&&R.lgap>SEG*15)maxS*=1.04;
   {const pz0=(P.pos+PZ)%len;let near=0;if(sp>.4)for(const c of R.cars){let d=c.z-pz0;if(d<-len/2)d+=len;if(d>SEG*1.2&&d<SEG*9&&Math.abs(c.off-P.x)<.24){near=1;break}}
    R.draft=near?Math.min(1.5,R.draft+dt):Math.max(0,R.draft-dt*2);
    if(R.draft>.7){maxS*=1.08;P.speed+=sh.max*.06*dt;if(!R.draftCD){R.draftCD=6;floatText(tr('draft'),'#9ff6ff');sfx.zap()}
@@ -937,7 +938,7 @@ function update(dt){
   const rw=s.p1.rw;c.want=clamp(c.want,-.7*rw,.7*rw);c.off+=(c.want-c.off)*dt*1.4;
   c.speed+=clamp(tgt-c.speed,-c.top*dt*.8,c.top*dt*(racing?.22:.5));
   c.z+=c.speed*dt;if(c.z>=len){c.z-=len;c.lap++}placeCar(c)}
- if(racing&&!R.done){const me=P.lap*len+P.pos;let ahead=0;for(const c of R.cars)if(c.lap*len+c.z-PZ>me)ahead++;const nr=ahead+1;
+ if(racing&&!R.done){const me=P.lap*len+P.pos;let ahead=0;R.lgap=0;for(const c of R.cars){R.lgap=Math.max(R.lgap,c.lap*len+c.z-PZ-me);if(c.lap*len+c.z-PZ>me)ahead++}const nr=ahead+1;
   if(live&&nr<R.rank){sfx.pass();floatText(nr==1?tr('lead'):tr('passed'),'#16b85a');burst(W/2,120,12,SPRINK,180)}else if(live&&nr>R.rank)sfx.lost();R.rank=nr}
  if(R.msgT>0)R.msgT-=dt;
  for(const p of R.pop)p.t-=dt*.8;R.pop=R.pop.filter(p=>p.t>0);
@@ -1248,7 +1249,7 @@ async function start(d){restore(d);ensureMis();document.documentElement.lang=S.l
  await wait(Math.max(0,2400-(performance.now()-t0)));
  const lt=$('lt');lt.outerHTML=`<button id="tap" class="gold" style="font-size:24px;min-height:62px">${tr('tap')}</button>`;
  $('tap').focus();$('tap').onclick=()=>{audioInit();sfx.go();showHome()}}
-const VERSION='2.4.0';
+const VERSION='2.4.1';
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
