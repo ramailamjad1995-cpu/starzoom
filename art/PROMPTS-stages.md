@@ -45,6 +45,14 @@ For each stage `<id>` make:
 - `fx_shield_01.png` to `fx_shield_04.png` (512×512 each): a transparent energy bubble that wraps around a small ship (oval, wider than tall). The frames loop as a shimmer.
 - `fx_spin_01.png` to `fx_spin_04.png` (512×512 each): cartoon "dizzy" spin-out effect for after a crash: swirl lines and little stars, no faces. One-shot.
 
+## Race effects
+- `fx_dizzy_01.png` to `fx_dizzy_04.png` (256×128 each): 3 small gold and white stars circling in a flat oval, shown above a ship that is spinning out. The frames loop.
+- `fx_hit_01.png` to `fx_hit_04.png` (512×256 each): a bump impact: a bright flash with an expanding oval shock ring and a few sparks, flat and wide (seen from behind the ship). Frame 1 is small and bright; frame 4 is a large, faded ring. One-shot.
+- `fx_slipstream_01.png` to `fx_slipstream_04.png` (1024×512 each): transparent overlay of pale cyan wind streaks rushing toward the viewer from a point near the centre, thin and soft, for when the player tails another ship. The middle stays clear so the ship stays visible. The frames loop.
+- `fx_confetti.png` (1024×1024): a sprite sheet of 16 single confetti pieces (ribbons, squares, stars) in the palette colours, in a 4×4 grid of 256×256 cells, each piece centred in its cell.
+- `fx_photoflash.png` (1024×512): a camera-flash burst for a photo finish: soft white glow with a few light rays, transparent edges.
+- `fx_trophy.png` (512×512): a glossy gold winner's trophy with a star on top, for the finish screen.
+
 ## Map
 - `planet_earth.png`, `planet_mars.png`, `planet_saturn.png` (512×512 each): stylised planet icons for the map tabs, glossy, with a soft glow. Saturn has its rings.
 - `k_map_earth.png`, `k_map_mars.png`, `k_map_saturn.png` (1728×800, **opaque**): map screen backgrounds. Each shows its planet large and off to one side, with space and stars around it and some empty, darker space in the middle third so the 3 stage buttons stay readable.
@@ -54,6 +62,7 @@ For each stage `<id>` make:
 - 9 stages × (sky + far + near) = 27 backdrop files, plus `m2_ceiling.png`.
 - All the props listed above (about 30).
 - `buff_boost`, `buff_shield`, 4 shield frames, 4 spin frames and 4 sandstorm frames.
+- 4 dizzy, 4 hit and 4 slipstream frames, plus the confetti sheet, photo flash and trophy.
 - 3 planet icons, 3 map backgrounds and 9 stage badges.
 - The left and right edges of every sky, far and near image join when tiled.
 - Nothing contains any text.
