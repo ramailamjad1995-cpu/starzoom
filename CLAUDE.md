@@ -21,10 +21,10 @@ Bump `CACHE` in `sw.js` and `VERSION` in `index.html`, then commit and push to `
 - UI text comes from the `TX` table in 4 languages (en, fr, es, de). Every new string needs all 4.
 
 ## Art workflow
-- The art is made with ChatGPT. Prompts: `art/PROMPTS.md` (the first pack) and `art/PROMPTS-stages.md` (the new 9-stage pack, not yet delivered or added).
+- The art is made with ChatGPT. Prompts: `art/PROMPTS.md` (the first pack) and `art/PROMPTS-stages.md` (the 9-stage pack, added in 2.3.0).
+- Each stage has `art:'<id>'`, which loads `<id>_sky`, `<id>_far` and `<id>_near`. Painted skies replace the code-drawn sky, moon and Saturn. Map screens use `k_map_<planet>`, `planet_<planet>[_locked]` and `node_<id>`.
 - Convert source PNGs into small webp files in `assets/` (backdrops 1024x256, props up to about 320px tall, icons 160px). `tools/build_assets.py` did this for the first pack.
 - Preload new race images in `RACE_ART` and point `STAGES` entries at the new keys.
 
 ## Not done yet
-- The 9-stage art pack: until it arrives, stages reuse the old backdrops, recoloured with `tint`.
 - Legend ships are paid only and disabled in the web build. Late tracks may be hard without them.
