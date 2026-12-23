@@ -296,6 +296,21 @@ button.alt::after{background:linear-gradient(rgba(140,230,255,.28),rgba(140,230,
 .node .ball,.node.done .ball,.node.boss .ball,.node.lock .ball{color:#fff!important;font-size:22px!important;border-radius:50%}
 .node.lock .ball{filter:grayscale(.85) brightness(.55)}
 .mapscr{background-size:cover!important;background-position:center!important}
+.path.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:12px;align-items:stretch;align-content:stretch;background:rgba(6,11,38,.2)}
+.node.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:linear-gradient(#18235a,#0b1440);border:2px solid rgba(46,230,255,.55);box-shadow:0 6px 18px rgba(0,0,0,.45);min-height:0;transition:transform .12s}
+.node.card:active{transform:scale(.97)}.node.card.boss{border-color:#ffc93c;box-shadow:0 0 16px rgba(255,201,60,.45),0 6px 18px rgba(0,0,0,.45)}
+.node.card.cur{border-color:#fff;box-shadow:0 0 0 3px #ff2e9a,0 0 22px rgba(255,46,154,.6)}
+.node.card:focus-visible{outline:4px solid #3aa8ff;outline-offset:2px}
+.node.card .cimg{position:relative;flex:1 1 auto;min-height:70px;background-size:cover,cover;background-position:center bottom,center;display:block}
+.node.card .ctag{position:absolute;top:8px;left:8px;font-style:italic;font-weight:800;font-size:13px;color:#3a1c00;background:linear-gradient(#ffe68a,#ffb21f);padding:2px 10px;border-radius:10px}
+.node.card .clock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,11,38,.55)}.node.card .clock img{width:40px;height:40px}
+.node.card.lock .cimg{filter:grayscale(.7)}
+.node.card .cbody{display:flex;flex-direction:column;gap:1px;padding:7px 12px 8px;color:#fff}
+.node.card .cname{font-size:19px;font-weight:800;font-style:italic;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node.card .ctl{font-size:13px;color:#cfe8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node.card .cinf{font-size:12px;color:#2ee6ff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node.card .ss{display:flex;gap:2px;margin-top:2px}.node.card .ss svg{width:16px;height:16px}
+body.tilt #joy{display:none!important}
 @media (prefers-reduced-motion:reduce){button,.load i,.bar>i,.fly{transition:none}.card,.node.cur .ball,.dot,.dayt.now,.rstars svg.pop,.shipv .sv{animation:none}}
 </style></head><body>
 <canvas id="cv" aria-label="Race view"></canvas>
@@ -334,7 +349,7 @@ en:{loading:'Loading…',tap:'Tap to play',map:'Map',garage:'Hangar',settings:'S
  speed:'Speed',tank:'Boost limit',power:'Boost power',handling:'Handling',paint:'Paint',upgrade:'Upgrade · {c}',maxed:'Max level',lvlN:'Level {n}/{m}',
  tier0:'Starter',tier1:'Pro',tier2:'Legend',buy:'Buy · {c}',unlockG:'Unlock · {g}',choose:'Choose',riding:'Selected',notEnough:'Not enough coins yet. Race to earn more!',notGems:'Not enough gems yet.',legendNote:'Legend ships are a purchase in the app version.',
  packs:'Gem packs',starter:'Starter pack',starterL:'3,000 coins + 60 gems',exchange:'Swap gems for coins',shopNote:'Real-money packs open in the app version.',soon:'In the app',
- sound:'Sound',music:'Music',effects:'Effects',haptics:'Vibration',lang:'Language',on:'On',off:'Off',
+ sound:'Sound',music:'Music',effects:'Effects',haptics:'Vibration',lang:'Language',tilt:"Tilt steering",lapsN:"{n} laps",feel:["Fast", "Flowing", "Twisty"],tag:["Zip under giant pines", "Sun-baked canyon run", "Race the city lights", "Red dust and rover tracks", "Blast through lava caves", "Moonlit dunes that glow", "Brave the sandstorm", "Icy plains and geysers", "One shot across the rings"],tracks:["Canopy Rush", "Mesa Blaze", "Neon Nightfall", "Rust Runner", "Magma Tunnels", "Phobos Glow", "Titan Twister", "Geyser Glide", "Ring Blitz"],on:'On',off:'Off',
  paused:'Paused',resume:'Keep racing',quitNote:'Quitting earns no coins.',retry:'Retry',nextT:'Next track!',
  close:'So close!',youWon:'You won!',worldClear:'Planet cleared!',champ:'Super champion!',champL:'You beat every planet! 5,000 bonus coins!',upTip:'Upgrade your ship in the Hangar to go faster!',
  levelUp:'Level up!',coinsN:'+{n}',
@@ -350,7 +365,7 @@ fr:{loading:'Chargement…',tap:'Touchez pour jouer',map:'Carte',garage:'Hangar'
  speed:'Vitesse',tank:'Réserve de boost',power:'Puissance du boost',handling:'Maniabilité',paint:'Peinture',upgrade:'Améliorer · {c}',maxed:'Niveau max',lvlN:'Niveau {n}/{m}',
  tier0:'Débutant',tier1:'Pro',tier2:'Légende',buy:'Acheter · {c}',unlockG:'Débloquer · {g}',choose:'Choisir',riding:'Sélectionné',notEnough:'Pas assez de pièces. Fais des courses pour en gagner !',notGems:'Pas encore assez de gemmes.',legendNote:'Les pods Légende s\'achètent dans la version appli.',
  packs:'Packs de gemmes',starter:'Pack de départ',starterL:'3 000 pièces + 60 gemmes',exchange:'Échange gemmes contre pièces',shopNote:'Les packs payants arrivent dans la version appli.',soon:'Dans l\'appli',
- sound:'Son',music:'Musique',effects:'Effets',haptics:'Vibration',lang:'Langue',on:'Oui',off:'Non',
+ sound:'Son',music:'Musique',effects:'Effets',haptics:'Vibration',lang:'Langue',tilt:"Inclinaison",lapsN:"{n} tours",feel:["Rapide", "Fluide", "Sinueux"],tag:["Sous les pins géants", "Canyon brûlant", "Course aux néons", "Poussière rouge et rovers", "Grottes de lave", "Dunes sous la lune", "Affronte la tempête", "Glace et geysers", "Un sprint sur les anneaux"],tracks:["Canopy Rush", "Mesa Blaze", "Neon Nightfall", "Rust Runner", "Magma Tunnels", "Phobos Glow", "Titan Twister", "Geyser Glide", "Ring Blitz"],on:'Oui',off:'Non',
  paused:'Pause',resume:'Continuer',quitNote:'Quitter ne rapporte pas de pièces.',retry:'Rejouer',nextT:'Circuit suivant !',
  close:'Presque !',youWon:'Tu as gagné !',worldClear:'Planète terminée !',champ:'Super champion !',champL:'Tu as battu toutes les planètes ! 5 000 pièces bonus !',upTip:'Améliore ton pod au garage pour aller plus vite !',
  levelUp:'Niveau supérieur !',coinsN:'+{n}',
@@ -366,7 +381,7 @@ es:{loading:'Cargando…',tap:'Toca para jugar',map:'Mapa',garage:'Hangar',setti
  speed:'Velocidad',tank:'Límite de turbo',power:'Potencia de turbo',handling:'Manejo',paint:'Pintura',upgrade:'Mejorar · {c}',maxed:'Nivel máximo',lvlN:'Nivel {n}/{m}',
  tier0:'Inicial',tier1:'Pro',tier2:'Leyenda',buy:'Comprar · {c}',unlockG:'Desbloquear · {g}',choose:'Elegir',riding:'Elegido',notEnough:'Aún no tienes monedas suficientes. ¡Corre para ganar más!',notGems:'Aún no tienes gemas suficientes.',legendNote:'Los pods Leyenda se compran en la versión app.',
  packs:'Packs de gemas',starter:'Pack inicial',starterL:'3.000 monedas + 60 gemas',exchange:'Cambia gemas por monedas',shopNote:'Los packs de pago llegarán en la versión app.',soon:'En la app',
- sound:'Sonido',music:'Música',effects:'Efectos',haptics:'Vibración',lang:'Idioma',on:'Sí',off:'No',
+ sound:'Sonido',music:'Música',effects:'Efectos',haptics:'Vibración',lang:'Idioma',tilt:"Inclinar para girar",lapsN:"{n} vueltas",feel:["Rápido", "Fluido", "Sinuoso"],tag:["Bajo pinos gigantes", "Cañón abrasador", "Carrera de neón", "Polvo rojo y rovers", "Cuevas de lava", "Dunas bajo la luna", "Desafía la tormenta", "Hielo y géiseres", "Un sprint por los anillos"],tracks:["Canopy Rush", "Mesa Blaze", "Neon Nightfall", "Rust Runner", "Magma Tunnels", "Phobos Glow", "Titan Twister", "Geyser Glide", "Ring Blitz"],on:'Sí',off:'No',
  paused:'Pausa',resume:'Seguir corriendo',quitNote:'Si sales no ganas monedas.',retry:'Reintentar',nextT:'¡Siguiente pista!',
  close:'¡Casi!',youWon:'¡Ganaste!',worldClear:'¡Planeta completado!',champ:'¡Súper campeón!',champL:'¡Venciste en todos los planetas! ¡5.000 monedas extra!',upTip:'¡Mejora tu pod en el garaje para ir más rápido!',
  levelUp:'¡Subiste de nivel!',coinsN:'+{n}',
@@ -382,7 +397,7 @@ de:{loading:'Lädt…',tap:'Tippen zum Spielen',map:'Karte',garage:'Hangar',sett
  speed:'Tempo',tank:'Boost-Vorrat',power:'Boost-Kraft',handling:'Lenkung',paint:'Lack',upgrade:'Verbessern · {c}',maxed:'Max. Level',lvlN:'Level {n}/{m}',
  tier0:'Starter',tier1:'Profi',tier2:'Legende',buy:'Kaufen · {c}',unlockG:'Freischalten · {g}',choose:'Wählen',riding:'Ausgewählt',notEnough:'Noch nicht genug Münzen. Fahr Rennen, um mehr zu verdienen!',notGems:'Noch nicht genug Edelsteine.',legendNote:'Legenden-Pods gibt es per Kauf in der App-Version.',
  packs:'Edelstein-Pakete',starter:'Starterpaket',starterL:'3.000 Münzen + 60 Edelsteine',exchange:'Edelsteine in Münzen tauschen',shopNote:'Echtgeld-Pakete gibt es in der App-Version.',soon:'In der App',
- sound:'Ton',music:'Musik',effects:'Effekte',haptics:'Vibration',lang:'Sprache',on:'An',off:'Aus',
+ sound:'Ton',music:'Musik',effects:'Effekte',haptics:'Vibration',lang:'Sprache',tilt:"Neigungssteuerung",lapsN:"{n} Runden",feel:["Schnell", "Flüssig", "Kurvig"],tag:["Unter Riesenkiefern", "Glühender Canyon", "Rennen im Neonlicht", "Roter Staub, Rover-Spuren", "Durch Lavahöhlen", "Dünen im Mondlicht", "Trotze dem Sandsturm", "Eis und Geysire", "Ein Sprint über die Ringe"],tracks:["Canopy Rush", "Mesa Blaze", "Neon Nightfall", "Rust Runner", "Magma Tunnels", "Phobos Glow", "Titan Twister", "Geyser Glide", "Ring Blitz"],on:'An',off:'Aus',
  paused:'Pause',resume:'Weiterfahren',quitNote:'Beim Aufhören gibt es keine Münzen.',retry:'Nochmal',nextT:'Nächste Strecke!',
  close:'Knapp daneben!',youWon:'Gewonnen!',worldClear:'Planet geschafft!',champ:'Super-Champion!',champL:'Du hast alle Planeten geschafft! 5.000 Bonusmünzen!',upTip:'Verbessere deinen Pod in der Garage, um schneller zu sein!',
  levelUp:'Level aufgestiegen!',coinsN:'+{n}',
@@ -467,7 +482,7 @@ const xpNeed=l=>100+l*40;
 const KEY='sprinkle-save-2';
 let S={};
 function norm(o){const d={cr:0,gm:0,own:[0],ship:0,lv:[],paint:[],pp:[],prog:[0,0,0,0,0],st:[],chest:0,xp:0,lvl:1,daily:{d:0,last:''},mis:{date:'',list:[]},lang:'en',snd:1,mus:1,fx:1,hap:1,cam:'behind',races:0,tut:0,champ:0,mw:0};
- S=Object.assign(d,o||{});S.tips=S.tips??(S.tut?15:0);if(S.ver!==2){S.st=[];S.prog=[];S.mw=0;S.ver=2}S.lv=SHIPS.map((_,i)=>S.lv[i]||0);S.paint=SHIPS.map((_,i)=>S.paint[i]||0);S.pp=SHIPS.map((_,i)=>S.pp[i]||[0]);
+ S=Object.assign(d,o||{});S.tilt=S.tilt??(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches?1:0);S.tips=S.tips??(S.tut?15:0);if(S.ver!==2){S.st=[];S.prog=[];S.mw=0;S.ver=2}S.lv=SHIPS.map((_,i)=>S.lv[i]||0);S.paint=SHIPS.map((_,i)=>S.paint[i]||0);S.pp=SHIPS.map((_,i)=>S.pp[i]||[0]);
  S.st=Array.from({length:NW*NT},(_,i)=>S.st[i]||0);S.prog=[0,1,2].map(i=>S.prog[i]||0);if(!TX[S.lang])S.lang='en'}
 function restore(d){let o=null;try{o=d&&d.cr!=null?d:JSON.parse(localStorage.getItem(KEY)||'null');
  if(!o){const old=JSON.parse(localStorage.getItem('sprinkle-save-1')||'null');if(old)o={cr:old.cr||0,lang:old.lang,snd:old.snd??1,mus:old.mus??1,fx:old.fx??1}}}catch(e){}norm(o)}
@@ -485,7 +500,7 @@ const chestReady=()=>S.chest>=10;
 /* ---------------- audio ---------------- */
 const AU={};
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-const Q={maj7:[4,7,11,14],m7:[3,7,10,14],'7':[4,7,10,14],m9:[3,7,10,14,17],'9':[4,7,10,14],'13':[4,10,14,21],'9sus':[5,7,10,14],'7#9':[4,10,15],'6':[4,7,9,14]};
+const Q={'':[4,7,12],m:[3,7,12],M:[4,7,12],m9a:[3,7,14],sus:[5,7,12],maj7:[4,7,11,14],m7:[3,7,10,14],'7':[4,7,10,14],m9:[3,7,10,14,17],'9':[4,7,10,14],'13':[4,10,14,21],'9sus':[5,7,10,14],'7#9':[4,10,15],'6':[4,7,9,14]};
 function chord(name){const m=name.match(/^([A-G])([#b]?)(.*)$/);const pc=(NOTE[m[1]]+(m[2]=='#'?1:m[2]=='b'?-1:0)+12)%12;const q=Q[m[3]]||Q.maj7;
  const v=q.map(i=>{let n=48+pc+i;while(n<55)n+=12;while(n>76)n-=12;return n}).sort((a,b)=>a-b);
  const l=[];[0,...q].forEach(i=>{for(let o=48;o<=96;o+=12){const n=o+pc+i;if(n>=70&&n<=88&&!l.includes(n))l.push(n)}});l.sort((a,b)=>a-b);
@@ -493,7 +508,20 @@ function chord(name){const m=name.match(/^([A-G])([#b]?)(.*)$/);const pc=(NOTE[m
 function song(prog,bpm,seed,o={}){const bars=prog.split(' ').map(b=>{const p=b.split('.');return[chord(p[0]),chord(p[1]||p[0])]});
  const r=rng(seed),mot=()=>{const m=[];let i=2+(r()*2|0);for(let s=0;s<28;s++){if(r()<.4){i=clamp(i+(r()<.5?-1:1)*(r()<.7?1:2),0,5);const len=1+(r()*2|0);m[s]=[i,len];s+=len-1}}return m};
  return Object.assign({bars,bpm,mA:mot(),mB:mot(),kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1],bass:[0,null,12,null,0,null,12,null,0,null,12,null,0,7,12,null],comp:{2:1,6:1,10:1,14:2},lead:'saw',arp:1},o)}
+// pop: hook string over 32 steps: digit/letter = pentatonic degree, '-' hold, '.' rest
+function pop(prog,bpm,hook,o={}){const bars=prog.split(' ').map(b=>{const c=chord(b);return[c,c]});const m=b=>{const x=b.match(/^([A-G])([#b]?)/);return(NOTE[x[1]]+(x[2]=='#'?1:x[2]=='b'?-1:0)+12)%12};
+ const key=m(prog.split(' ')[0]),hk=[];for(let i=0;i<32;i++){const c=hook[i];if(c&&c!='-'&&c!='.'){let l=1;while(hook[i+l]=='-')l++;hk[i]=[parseInt(c,36),l]}}
+ return Object.assign({pop:1,bars,bpm,key,hk,lead:'saw'},o)}
+const PENT=[0,3,5,7,10,12,15,17,19,22,24,27];
 const SONGS=[
+ pop('Am F C G',128,'4.4.5.43-.3.21--4.4.5.7-6.5.4---',{lead:'square'}),
+ pop('Em C G D',136,'7-6.5.4.5-4.3---5.5.6.7.9-7.6---'),
+ pop('F#m D A E',140,'4.5.7.5.4-3.4---4.5.7.9.7-5.4---'),
+ pop('Dm Bb F C',132,'5.5.4.5-.7.5.4--3.3.4.5-.4.3.2--',{lead:'square'}),
+ pop('Cm Ab Eb Bb',144,'7.7.6.5-4.5.6---7.7.9.a-9.7.6---'),
+ pop('Gm Eb Bb F',150,'4-5-7-5-4.3.4---7-9-a-9-7.5.4---',{lead:'square'})
+];
+const SONGS_OLD=[
  song('Cmaj7 Am9 Dm9 G13',118,3,{kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],comp:{0:3,6:2,10:3},arp:0}),
  song('Gmaj7 F#m7 Em7 F#m7.B7',128,7),
  song('Fmaj7 E7 Am7 Gm7.C7',132,12,{bass:[0,null,12,0,null,0,12,null,0,null,12,10,null,7,12,null]}),
@@ -533,14 +561,31 @@ function noiseHit(t,type,freq,v,dur,rev){const A=AU.ctx,n=A.createBufferSource()
 function clap(t,v=1){[0,.011,.022].forEach(d=>noiseHit(t+d,'bandpass',1500,.3*v,.12,1))}
 function lead(m,t,dur,type){const A=AU.ctx,f=A.createBiquadFilter(),lfo=A.createOscillator(),lg=A.createGain();f.type='lowpass';f.frequency.value=type=='square'?2600:3200;f.Q.value=2;
  lfo.frequency.value=6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(mtof(m)*.01,t+.2);lfo.connect(lg);
- const g=vgain(t,.07,.01,t+dur*.9,t+dur+.1);f.connect(g);g.connect(AU.mus);g.connect(AU.dl);g.connect(AU.revM);
+ const g=vgain(t,.085,.008,t+dur*.9,t+dur+.1);f.connect(g);g.connect(AU.mus);g.connect(AU.dl);g.connect(AU.revM);
  [-7,7].forEach(d=>{const o=A.createOscillator();o.type=type=='square'?'square':'sawtooth';o.frequency.value=mtof(m);o.detune.value=d;lg.connect(o.frequency);o.connect(f);o.start(t);o.stop(t+dur+.12)});lfo.start(t);lfo.stop(t+dur+.12)}
 function pluck(m,t,v){const A=AU.ctx,o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=mtof(m);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(AU.mus);g.connect(AU.dl);o.start(t);o.stop(t+.16)}
 const SONG={cur:null,step:0,next:0};
 function setSong(i){if(!AU.ctx){SONG.want=i;return}const s=i==null?null:SONGS[i];if(SONG.cur===s)return;SONG.cur=s;SONG.step=0;SONG.next=AU.ctx.currentTime+.08;if(s)AU.dl.delayTime.value=60/s.bpm*.75}
 function sched(){const A=AU.ctx,s=SONG.cur;if(!A||!s)return;const sd=60/s.bpm/4;if(SONG.next<A.currentTime-.2)SONG.next=A.currentTime+.05;
  while(SONG.next<A.currentTime+.14){playStep(s,SONG.step,SONG.next,sd);SONG.next+=sd;SONG.step++}}
-function playStep(s,step,t,sd){const bar=Math.floor(step/16)%16,st=step%16,ch=s.bars[bar%s.bars.length][st<8?0:1];
+function snare(t,v=1){noiseHit(t,'bandpass',1900,.32*v,.16,1);const A=AU.ctx,o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(240,t);o.frequency.exponentialRampToValueAtTime(140,t+.08);g.gain.setValueAtTime(.25*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(AU.mus);o.start(t);o.stop(t+.13)}
+function stab(ns,t,dur,v){const A=AU.ctx,f=A.createBiquadFilter();f.type='lowpass';f.Q.value=3;f.frequency.setValueAtTime(4200,t);f.frequency.exponentialRampToValueAtTime(900,t+dur);const g=vgain(t,v,.005,t+dur*.7,t+dur+.05);f.connect(g);g.connect(AU.mus);g.connect(AU.revM);
+ ns.forEach(n=>[-12,0,12].forEach(d=>{const o=A.createOscillator();o.type='sawtooth';o.frequency.value=mtof(n);o.detune.value=d;o.connect(f);o.start(t);o.stop(t+dur+.08)}))}
+function riser(t,dur){const A=AU.ctx,n=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();n.buffer=AU.noise;n.loop=true;f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(7000,t+dur);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+dur);g.gain.linearRampToValueAtTime(0,t+dur+.02);n.connect(f);f.connect(g);g.connect(AU.mus);n.start(t);n.stop(t+dur+.05)}
+function popStep(s,step,t,sd){const bar=Math.floor(step/16)%16,st=step%16,ch=s.bars[bar%s.bars.length][0],sec=bar<2?0:bar<8?1:2;
+ // sec 0 build, 1 verse, 2 chorus with hook
+ if(sec>0&&st%4===0)kick(t);
+ if(sec==0&&st%4===0&&bar==1)kick(t);
+ if(sec>0&&(st===4||st===12)){snare(t);if(sec==2)clap(t,.7)}
+ if(sec==2&&bar%4==3&&st>=12)snare(t,.5);
+ noiseHit(t,'highpass',9000,st%4===2?.09:.03,st%4===2?.09:.025);
+ if(sec>0||st%2==0){const r=ch.b+(st%4==2?12:0);if(st%2==0)bass(r,t,sd*1.6)}
+ if(sec>0&&st%4===2)stab(ch.v.slice(0,3),t,sd*1.5,sec==2?.05:.035);
+ if(sec==1&&bar>=4){const a=ch.l;pluck(a[(st*5+bar)%a.length],t,.04)}
+ if((bar==7||bar==15)&&st==0)riser(t,sd*16);
+ if(sec==2){const h=s.hk[(bar%2)*16+st];if(h)lead(57+s.key+PENT[Math.min(h[0],PENT.length-1)]+(s.key>6?0:12),t,h[1]*sd,s.lead)}}
+function playStep(s,step,t,sd){if(s.pop)return popStep(s,step,t,sd);const bar=Math.floor(step/16)%16,st=step%16,ch=s.bars[bar%s.bars.length][st<8?0:1];
  if(s.kick[st])kick(t);
  if(st===4||st===12)clap(t);
  if(bar%4===3&&st>=13&&bar>0)clap(t,.5);
@@ -725,6 +770,17 @@ function tintShip(key,hex){const k=key+hex;if(TINT[k])return TINT[k];const im=IM
   const[r,gg,b]=hsl2rgb(nh,ns,nl);a[i]=a[i]+(r-a[i])*w;a[i+1]=a[i+1]+(gg-a[i+1])*w;a[i+2]=a[i+2]+(b-a[i+2])*w}
  g.putImageData(d,0,0);return TINT[k]=c}
 const shipImg=(i,pal,view='rear')=>tintShip(SH_IMG[i]+'_'+view,pal[0]);
+// scenery zones: [props, spacing]; l = rare landmarks
+const ZONES={
+ e1_forest:{z:[[['p_pine','p_pine','p_oak'],2],[['p_oak','p_bush','p_mossrock'],4],[['p_bush','p_mossrock'],8],[['p_pine'],3]]},
+ e2_desert:{z:[[['p_cactus','p_desertgrass'],4],[['p_mesa','p_desertgrass'],7],[['p_desertgrass'],6],[['p_mesa'],10]],l:['p_windpump']},
+ e3_city:{z:[[['p_neontower','p_holotree'],3],[['p_holotree'],4],[['p_neontower'],5]],l:['p_holosign']},
+ m1_reddesert:{z:[[['p_marsrock','p_marsspire'],4],[['p_marsrock'],7],[['p_marsspire'],6]],l:['p_rover']},
+ m2_cavern:{z:[[['p_stalagmite','p_lavacrystal'],3],[['p_caverock','p_stalagmite'],4],[['p_lavacrystal'],6]]},
+ m3_moondunes:{z:[[['p_glowplant','p_purplerock'],4],[['p_crystalspire','p_glowplant'],4],[['p_purplerock'],8]]},
+ s1_sandstorm:{z:[[['p_dunespire'],5],[['p_windrock'],10],[['p_dunespire','p_windrock'],7]],l:['p_wreck']},
+ s2_frozen:{z:[[['p_frosttree','p_snowrock'],3],[['p_icespike'],4],[['p_snowrock','p_icespike'],6]]},
+ s3_rings:{z:[[['p_ringrock','p_icechunk'],4],[['p_icechunk'],6],[['p_ringrock'],5]]}};
 const PROPW={p_pine:[2400,0],p_oak:[2700,0],p_bush:[1500,0],p_mossrock:[2100,0],p_cactus:[1500,0],p_mesa:[2600,0],p_desertgrass:[1000,0],p_windpump:[1700,0],p_neontower:[1700,0],p_holotree:[2000,0],p_holosign:[2100,0],p_streetlight:[800,0],
  p_marsrock:[2200,0],p_marsspire:[1700,0],p_rover:[1700,0],p_stalagmite:[1800,0],p_lavacrystal:[1700,0],p_caverock:[2300,0],p_purplerock:[2100,0],p_glowplant:[1700,0],p_crystalspire:[1500,0],
  p_windrock:[2800,0],p_dunespire:[1600,0],p_wreck:[1900,0],p_icespike:[1500,0],p_snowrock:[2300,0],p_frosttree:[2400,0],p_ringrock:[2600,900],p_icechunk:[2000,1300],p_ringbeacon:[560,0],
@@ -735,7 +791,7 @@ function buffSpr(k){return mk(128,128,g=>{const gold=k=='B',c1=gold?'#ffe68a':'#
  const hx6=r0=>Array.from({length:6},(_,i)=>[64+Math.cos(i*Math.PI/3+Math.PI/6)*r0,64+Math.sin(i*Math.PI/3+Math.PI/6)*r0]);poly(g,hx6(44),'#ffffff');const hg=g.createLinearGradient(0,24,0,104);hg.addColorStop(0,c1);hg.addColorStop(1,c2);poly(g,hx6(39),hg);
  if(gold)poly(g,[[70,34],[46,68],[62,68],[54,96],[82,58],[66,58],[74,34]],'#0b1440');else{g.fillStyle='#0b1440';g.beginPath();g.moveTo(64,36);g.lineTo(86,44);g.quadraticCurveTo(86,80,64,94);g.quadraticCurveTo(42,80,42,44);g.closePath();g.fill();g.fillStyle='#9ff6ff';g.beginPath();g.moveTo(64,44);g.lineTo(78,49);g.quadraticCurveTo(78,74,64,84);g.closePath();g.fill()}
  g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(52,44,14,6,-.5,0,7);g.fill()})}
-function artSprites(){SPR.buffB=IMG.buff_boost||buffSpr('B');SPR.buffS=IMG.buff_shield||buffSpr('S');for(const k in PROPW){if(!IMG[k])continue;const[ww,fly]=PROPW[k],post=k=='p_pylon'||k=='p_lamp'||k=='p_beacon'||k=='p_streetlight'||k=='p_ringbeacon';SPR[k]={v:[IMG[k]],ww,fly,cw:post?.05:.12,off:post?[1.18,1.18]:[1.35,3.2]}}}
+function artSprites(){SPR.buffB=IMG.buff_boost||buffSpr('B');SPR.buffS=IMG.buff_shield||buffSpr('S');for(const k in PROPW){if(!IMG[k])continue;const[ww,fly]=PROPW[k],post=k=='p_pylon'||k=='p_lamp'||k=='p_beacon'||k=='p_streetlight'||k=='p_ringbeacon';SPR[k]={v:post?[IMG[k]]:[IMG[k],mk(IMG[k].width,IMG[k].height,g=>{g.translate(IMG[k].width,0);g.scale(-1,1);g.drawImage(IMG[k],0,0)})],ww,fly,cw:post?.05:.12,off:post?[1.18,1.18]:[1.35,3.2]}}}
 
 /* ---------------- themes ---------------- */
 const THEME={};
@@ -783,7 +839,13 @@ function track(d){if(TRK[d.id])return TRK[d.id];const st=STAGES[d.s],r=rng(d.see
  rw[N]=rw[0];segs.forEach((s,i)=>{s.p1.rw=rw[i];s.p2.rw=rw[i+1]});
  const startI=Math.floor(PZ/SEG);segs[startI].start=segs[startI+1].start=1;segs[startI+3].arch=1;
  const pick=a=>a[r()*a.length|0];
- const props=st.props.filter(k=>SPR[k]);if(props.length)for(let n=20;n<N-10;n+=st.dens){if(Math.abs(n-startI)<6)continue;const key=pick(props),dd=SPR[key],side=r()<.5?-1:1;
+ const Z=ZONES[st.art],props=st.props.filter(k=>SPR[k]);
+ if(Z){let n=20;while(n<N-10){const z=pick(Z.z),end=Math.min(N-10,n+40+(r()*70|0)),last={};
+   for(;n<end;n+=Math.max(1,Math.round(z[1]*(.6+r()*.8)))){if(Math.abs(n-startI)<6)continue;
+    for(const side of[-1,1]){if(r()<.3)continue;let key=pick(z[0]);if(key===last[side])key=pick(z[0]);last[side]=key;const dd=SPR[key];if(!dd)continue;const back=r()<.4;
+     segs[n].spr.push({d:dd,img:pick(dd.v),k:.7+r()*.65,off:side*(back?dd.off[1]+r()*1.8:dd.off[0]+r()*(dd.off[1]-dd.off[0])*.5)})}}}
+  if(Z.l)for(let n=110+(r()*90|0);n<N-40;n+=280+(r()*160|0)){const dd=SPR[pick(Z.l)];if(dd)segs[n].spr.push({d:dd,img:pick(dd.v),k:1,off:(r()<.5?-1:1)*(dd.off[0]+.25)})}}
+ else if(props.length)for(let n=20;n<N-10;n+=st.dens){if(Math.abs(n-startI)<6)continue;const key=pick(props),dd=SPR[key],side=r()<.5?-1:1;
   segs[n].spr.push({d:dd,img:pick(dd.v),off:side*(dd.off[0]+r()*(dd.off[1]-dd.off[0]))});
   if(r()<.5){const k2=pick(props),d2=SPR[k2];segs[n].spr.push({d:d2,img:pick(d2.v),off:-side*(d2.off[0]+r()*(d2.off[1]-d2.off[0]))})}}
  if(st.post&&SPR[st.post])for(let n=8;n<N;n+=st.post=='p_beacon'?8:16){const dd=SPR[st.post];[-1,1].forEach((s,j)=>segs[n].spr.push({d:dd,img:dd.v[(j+n/8)%dd.v.length|0],off:s*dd.off[0]}))}
@@ -803,7 +865,7 @@ let mode='splash',T=null,K=null,stageI=0;
 const P={pos:0,x:0,speed:0,lap:0,steer:0,boost:1,boosting:0,padT:0,sky:0,far:0,near:0};
 const R={t:0,count:0,cars:[],done:0,shake:0,msg:'',msgT:0,rank:6,finT:0,result:null,got:new Set(),stars:0,hitCD:0,padCD:0,pop:[],bonks:0,boosts:0,pads:0,sh:null,px:W/2,py:300,pw:150};
 const PT=[];
-const keys={L:0,R:0,D:0,B:0};let touchMode=0;
+const BMIN=.25,keys={L:0,R:0,D:0,B:0};let touchMode=0;
 
 function setupWorld(d,race){stageI=d.s;T=theme(d.s,d.tod);K=track(d);K.segs.forEach(s=>s.cars.length=0);
  const sh=R.sh=ship();
@@ -823,17 +885,17 @@ function update(dt){
  const sh=mode==='race'||mode==='pause'||mode==='results'?R.sh:ship(),racing=mode==='race',len=K.len,now=performance.now();
  let maxS=racing?sh.max:sh.max*.75;
  const ps=segAt(P.pos+PZ),pp=((P.pos+PZ)%SEG)/SEG,rwH=lerp(ps.p1.rw,ps.p2.rw,pp),sp=P.speed/sh.max;
- if(racing&&R.count>0){const before=Math.ceil(R.count);R.count-=dt;const after=Math.ceil(R.count);if(after!==before){after>0?sfx.bell(after==3?72:after==2?74:76,.25):(sfx.go(),hap(40))}if(R.count<=0){R.msg=tr('go');R.msgT=1}}
+ if(racing&&R.count>0){const before=Math.ceil(R.count);R.count-=dt;const after=Math.ceil(R.count);if(after!==before){after>0?sfx.bell(after==3?72:after==2?74:76,.25):(sfx.go(),hap(40))}if(R.count<=0){R.msg=tr('go');R.msgT=1;tiltZero()}}
  const live=racing&&R.count<=0&&!R.done;
  R.shake=Math.max(0,R.shake-dt*3);R.hitCD=Math.max(0,R.hitCD-dt);R.padCD=Math.max(0,R.padCD-dt);P.padT=Math.max(0,P.padT-dt);P.spin=Math.max(0,P.spin-dt);P.buffB=Math.max(0,P.buffB-dt);P.buffS=Math.max(0,P.buffS-dt);R.slowT=Math.max(0,R.slowT-dt);R.flashT=Math.max(0,(R.flashT||0)-dt);R.draftCD=Math.max(0,R.draftCD-dt);
  R.cam=racing?(R.count>0?Math.min(1,R.count/3.2):R.done?-Math.min(1,R.finT/1.4):Math.max(0,R.cam-dt*2.5)):0;
  const zPrev=P.pos+PZ;
  if(live){R.t+=dt;
   const dx=dt*2*Math.min(1,sp*1.6)*sh.hand;
-  const sIn=P.spin>0?0:JOY.on?JOY.x:(keys.R?1:0)-(keys.L?1:0);P.x+=dx*sIn;
+  const tl=tiltOn();if(tl!==R.tl){R.tl=tl;document.body.classList.toggle('tilt',tl)}const sIn=P.spin>0?0:JOY.on?JOY.x:tl?TILT.x:(keys.R?1:0)-(keys.L?1:0);P.x+=dx*sIn;
   P.steer=lerp(P.steer,sIn,dt*8);
   P.x-=dx/sh.hand*sp*ps.curve*.3;
-  const wasB=P.boosting;P.boosting=keys.B&&P.spin<=0&&(P.boost>0||P.buffB>0)?1:0;if(P.boosting&&!wasB){sfx.zap();R.boosts++;hap(25)}
+  const wasB=P.boosting;P.boosting=keys.B&&P.spin<=0&&(P.buffB>0||(wasB?P.boost>0:P.boost>=BMIN))?1:0;if(P.boosting&&!wasB){sfx.zap();R.boosts++;hap(25)}
   if(P.boosting){if(!(P.buffB>0))P.boost=Math.max(0,P.boost-dt*DRAIN/sh.bst);maxS*=sh.bpow}else P.boost=Math.min(1,P.boost+dt*.075*sh.bst);
   if(P.padT>0)maxS*=1.15;
   {const pz0=(P.pos+PZ)%len;let near=0;if(sp>.4)for(const c of R.cars){let d=c.z-pz0;if(d<-len/2)d+=len;if(d>SEG*1.2&&d<SEG*9&&Math.abs(c.off-P.x)<.24){near=1;break}}
@@ -957,7 +1019,7 @@ function render(now){ctx.setTransform(RS,0,0,RS,0,0);
  const rv=mode==='race'||mode==='results'||mode==='pause',pl=rv,kP=Math.floor((P.pos+PZ)/SEG)-Math.floor(P.pos/SEG);
  for(let k=DRAW-1;k>0;k--){const s=segs[(base.i+k)%n];
   if(s.p1.cz>DEPTH){
-   for(const sp of s.spr)sprite(sp.img,sp.d.ww,s.p1.s,s.p1.X+s.p1.s*sp.off*RW*W/2,s.p1.Y-(sp.d.fly?s.p1.s*sp.d.fly*W/2:0),sp.off<0?-1:0,sp.d.fly?0:s.clip);
+   for(const sp of s.spr)sprite(sp.img,sp.d.ww*(sp.k||1),s.p1.s,s.p1.X+s.p1.s*sp.off*RW*W/2,s.p1.Y-(sp.d.fly?s.p1.s*sp.d.fly*W/2:0),sp.off<0?-1:0,sp.d.fly?0:s.clip);
    if(s.arch)arch(s);
    if(s.buff&&rv&&!R.got.has('b'+s.i)){const sc=s.p1.s;sprite(SPR['buff'+s.buff.type],420,sc,s.p1.X+sc*s.buff.off*RW*W/2,s.p1.Y-sc*W*(150+Math.sin(now/180+s.i)*30),-.5,s.clip)}
    if(s.star&&rv&&!R.got.has(s.i)){const sc=s.p1.s;sprite(IMG['fx_orb_0'+(1+((now/140+s.i)%4|0))]||SPR.star.v[0],IMG.fx_orb_01?300:440,sc,s.p1.X+sc*s.star.off*RW*W/2,s.p1.Y-sc*W*(170+Math.sin(now/200+s.i)*40),-.5,s.clip)}
@@ -1067,11 +1129,12 @@ function showChest(){const ready=chestReady();
  if(ready)$('cc').onclick=()=>{S.chest-=10;S.cr+=300;S.gm+=5;save();sfx.chest();hap(40);md.className='';showHome()};bindClose()}
 const PLN=['earth','mars','saturn'];
 function showMap(w=S.mw){screen('map');if(!worldOpen(w))w=0;S.mw=w;const nt=nextTarget(),tot=S.st.slice(w*NT,w*NT+NT).reduce((a,m)=>a+bits(m),0);
- const nodes=Array.from({length:NT},(_,t)=>{const d=tdef(w,t),open=trackOpen(w,t),m=S.st[d.id],cur=w==nt[0]&&t==nt[1];
-  return`<button class="node${d.boss?' boss':''}${open?'':' lock'}${cur?' cur':''}${m?' done':''}" data-t="${t}" style="grid-row:1;grid-column:${t+1};transform:translateY(${t%2?14:-10}px)" aria-label="${sname(d.s)}"><span class="ball" style="background-image:url(assets/node_${STAGE_ART[d.s]}.webp)">${open?'':LOCKS}</span><span class="ss">${[0,1,2].map(i=>STAR((m>>i)&1)).join('')}</span><span class="snm">${sname(d.s)}${d.sprint?' · '+tr('sprint'):''}</span></button>`}).join('');
+ const nodes=Array.from({length:NT},(_,t)=>{const d=tdef(w,t),open=trackOpen(w,t),m=S.st[d.id],cur=w==nt[0]&&t==nt[1],a=STAGE_ART[d.s],Lg=L();
+  const info=[sname(d.s),d.sprint?tr('sprint'):tr('lapsN',{n:d.laps}),Lg.feel[d.curvy<.5?0:d.curvy<.75?1:2]].join(' · ');
+  return`<button class="node card${d.boss?' boss':''}${open?'':' lock'}${cur?' cur':''}${m?' done':''}" data-t="${t}" aria-label="${Lg.tracks[d.s]}"><span class="cimg" style="background-image:url(assets/${a}_far.webp),url(assets/${a}_sky.webp)">${d.boss?`<em class="ctag">${tr('bossRace')}</em>`:''}${open?'':`<span class="clock">${LOCK}</span>`}</span><span class="cbody"><b class="cname">${Lg.tracks[d.s]}</b><span class="ctl">${Lg.tag[d.s]}</span><span class="cinf">${info}</span><span class="ss">${[0,1,2].map(i=>STAR((m>>i)&1)).join('')}</span></span></button>`}).join('');
  ui.innerHTML=`<div class="scr mapscr" style="background-image:linear-gradient(rgba(6,11,38,.15),rgba(6,11,38,.45)),url(assets/k_map_${PLN[w]}.webp)"><div class="tb">${backBtn()}<h2>${tr('map')}</h2><span class="grow"></span>${chips()}</div>
  <div class="wtabs">${[0,1,2].map(i=>`<button class="wtab alt" data-w="${i}" aria-pressed="${i==w}"><img class="pic" src="assets/planet_${PLN[i]}${worldOpen(i)?'':'_locked'}.webp" alt="">${worldOpen(i)?'':LOCKS}${wname(i)}</button>`).join('')}</div>
- <div class="path" style="grid-template-columns:repeat(${NT},minmax(0,1fr));background:rgba(6,11,38,.25)">${nodes}</div>
+ <div class="path cards">${nodes}</div>
  <div class="tb" style="min-height:0;color:#fff"><b>${wname(w)} · ★ ${tot}/${NT*3}</b><span class="grow"></span><span style="color:#9fdcff;font-size:16px">${tr('rival',{s:kmh(tdef(w,NT-1).lead)})}</span></div></div>`;
  ui.querySelectorAll('.wtab').forEach(b=>b.onclick=()=>{const i=+b.dataset.w;if(!worldOpen(i)){sfx.locked();modal(LOCK,tr('unlockW',{n:wname(i-1)}));return}sfx.pop();showMap(i)});
  ui.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;if(!trackOpen(w,t)){sfx.locked();modal(LOCK,tr('unlockT',{n:sname(w*NT+t-1)}));return}sfx.go();startRace(w,t)});
@@ -1113,14 +1176,14 @@ function showShop(){screen('shop');const EX=[[10,800],[50,4500],[120,12000]],PK=
 function showSettings(){screen('settings');
  const tog=(id,v)=>`<button class="tog" id="${id}" aria-pressed="${!!v}">${v?tr('on'):tr('off')}</button>`;
  ui.innerHTML=`<div class="scr dim"><div class="tb">${backBtn()}<h2>${tr('settings')}</h2><span class="grow"></span></div><div class="sgrid"><div class="pnl"><div class="set"><span>${tr('sound')}</span>${tog('ss',S.snd)}</div><div class="set"><span>${tr('music')}</span>${tog('sm',S.mus)}</div>
- <div class="set"><span>${tr('effects')}</span>${tog('sf',S.fx)}</div><div class="set"><span>${tr('haptics')}</span>${tog('sh',S.hap)}</div>
+ <div class="set"><span>${tr('effects')}</span>${tog('sf',S.fx)}</div><div class="set"><span>${tr('haptics')}</span>${tog('sh',S.hap)}</div><div class="set"><span>${tr('tilt')}</span>${tog('st',S.tilt)}</div>
  
  </div><div class="pnl"><div class="set" style="border:0;padding-top:2px"><span>${tr('lang')}</span></div><div class="langs">${Object.entries(LANGS).map(([k,v])=>`<button class="alt" data-l="${k}" aria-pressed="${S.lang==k}" lang="${k}">${v}</button>`).join('')}</div></div></div></div>`;
- [['ss','snd'],['sm','mus'],['sf','fx'],['sh','hap']].forEach(([id,k])=>$(id).onclick=()=>{S[k]=S[k]?0:1;save();applyAudio();sfx.pop();hap(20);const b=$(id);b.setAttribute('aria-pressed',!!S[k]);b.textContent=S[k]?tr('on'):tr('off')});
+ [['ss','snd'],['sm','mus'],['sf','fx'],['sh','hap'],['st','tilt']].forEach(([id,k])=>$(id).onclick=()=>{S[k]=S[k]?0:1;if(k=='tilt')tiltAsk();save();applyAudio();sfx.pop();hap(20);const b=$(id);b.setAttribute('aria-pressed',!!S[k]);b.textContent=S[k]?tr('on'):tr('off')});
  ui.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(S.lang===b.dataset.l)return;S.lang=b.dataset.l;save();sfx.pop();showSettings();ui.querySelector('.scr').style.animation='none';ui.querySelector(`[data-l="${S.lang}"]`).focus()});
  $('back').onclick=()=>{sfx.pop();showHome()}}
 function startRace(w,t){audioInit();ui.innerHTML='';md.className='';mode='race';S.mw=w;demoId=-1;document.body.classList.add('racing');
- $('bst').textContent=tr('boost');$('rot').textContent=tr('rotate');for(const k in keys)keys[k]=0;joyReset();
+ $('bst').textContent=tr('boost');$('rot').textContent=tr('rotate');for(const k in keys)keys[k]=0;joyReset();tiltAsk();tiltZero();
  R.sh=ship();setupWorld(tdef(w,t),1);setSong(STAGES[w*NT+t].song);engineOn()}
 function showResults(){engineOff();screen('results',0);const r=R.result,d=r.d,total=r.earned+r.starC;
  const next=r.won?(d.t<NT-1?[d.w,d.t+1]:d.w<NW-1?[d.w+1,0]:null):null;
@@ -1153,6 +1216,13 @@ addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 addEventListener('touchstart',()=>{touchMode=1;document.body.classList.add('touch')},{passive:true});
+const TILT={x:0,t:0,raw:0,zero:null};
+function tiltRaw(e){const a=(screen.orientation&&screen.orientation.angle)??window.orientation??0;return a==270||a==-90?-e.beta:a==90||innerWidth>innerHeight?e.beta:e.gamma}
+addEventListener('deviceorientation',e=>{if(e.beta==null)return;TILT.raw=tiltRaw(e);TILT.t=performance.now();if(TILT.zero==null)TILT.zero=TILT.raw;
+ const d=TILT.raw-TILT.zero,dz=2.5,v=Math.abs(d)<dz?0:clamp((Math.abs(d)-dz)/18,0,1)*Math.sign(d);TILT.x=lerp(TILT.x,v,.5)});
+const tiltOn=()=>S.tilt&&touchMode&&performance.now()-TILT.t<1000;
+function tiltAsk(){if(!S.tilt)return;const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission=='function')D.requestPermission().catch(()=>{})}
+function tiltZero(){TILT.zero=TILT.t?TILT.raw:null}
 const JOY={on:0,x:0,id:null,cx:0},joy=$('joy'),jknob=joy.querySelector('.knob'),JR=70;
 function joyReset(){JOY.on=0;JOY.x=0;JOY.id=null;joy.classList.remove('on');jknob.style.transform=''}
 function joyMove(e){const dx=clamp(e.clientX-JOY.cx,-JR,JR),v=dx/JR;JOY.x=Math.abs(v)<.1?0:clamp((Math.abs(v)-.1)/.9,0,1)*Math.sign(v);jknob.style.transform=`translateX(${dx}px)`}
@@ -1178,7 +1248,7 @@ async function start(d){restore(d);ensureMis();document.documentElement.lang=S.l
  await wait(Math.max(0,2400-(performance.now()-t0)));
  const lt=$('lt');lt.outerHTML=`<button id="tap" class="gold" style="font-size:24px;min-height:62px">${tr('tap')}</button>`;
  $('tap').focus();$('tap').onclick=()=>{audioInit();sfx.go();showHome()}}
-const VERSION='2.3.0';
+const VERSION='2.4.0';
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

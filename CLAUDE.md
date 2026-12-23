@@ -17,6 +17,9 @@ Bump `CACHE` in `sw.js` and `VERSION` in `index.html`, then commit and push to `
 - The race uses a pseudo-3D road (`track`, `render`, `drawSeg`) on a 640x360 canvas drawn at 2x. The road width is `RW`.
 - Ships are images `assets/sN_name_{rear,front}.webp`, recoloured per paint by `tintShip()`, which remaps the magenta body only.
 - Gameplay: ships are clamped to the road, and the ship in front spins out on a collision. The power-ups are `buff` B (endless boost for 3s) and S (shield for 3s).
+- Scenery: `ZONES` (keyed by a stage's `art` id) splits each track into zones of 40-110 segments, each with its own prop mix and spacing. Props get random size and mirroring. Landmarks (`l`) appear only every 280-440 segments.
+- Music: `SONGS` are `pop()` songs (build, verse, then a chorus that plays the `hook` melody). Old jazzy songs are kept as `SONGS_OLD`.
+- Steering: joystick, keys, or tilt (`S.tilt`, on by default on touch devices; `deviceorientation` beta in landscape, re-zeroed at GO). Boost needs at least `BMIN` to start.
 - Save data: localStorage key `sprinkle-save-2` (kept on purpose). `S.ver=2` is the 9-track layout.
 - UI text comes from the `TX` table in 4 languages (en, fr, es, de). Every new string needs all 4.
 
