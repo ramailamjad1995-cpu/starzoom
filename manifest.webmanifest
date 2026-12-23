@@ -1,7 +1,7 @@
 {
   "name": "Starzoom Racing League",
   "short_name": "Starzoom",
-  "description": "Race star fighters through 50 tracks across 5 worlds!",
+  "description": "Race star fighters across Earth, Mars and Saturn!",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

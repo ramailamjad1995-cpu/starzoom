@@ -1,8 +1,8 @@
 # Starzoom Racing League
 
-A colourful space racer for kids and families: 9 star fighters, 50 tracks across 5 worlds,
+A colourful space racer for kids and families: 9 star fighters, 9 tracks on Earth, Mars and Saturn,
 a hangar with paint jobs and upgrades, daily gifts and missions. Space-age art made with ChatGPT
-(prompts in `art/PROMPTS.md`). One HTML file plus images, installable as a
+(prompts in `art/PROMPTS.md` and `art/PROMPTS-stages.md`). One HTML file plus images, installable as a
 progressive web app (PWA) and playable offline.
 
 **Play:** https://ramailamjad1995-cpu.github.io/starzoom/
