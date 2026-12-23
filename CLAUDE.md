@@ -9,9 +9,9 @@ Live on GitHub Pages: https://ramailamjad1995-cpu.github.io/starzoom/ (every pus
 - For a quick test copy, use `sed 's/LAPS=3/LAPS=1/'` to get 1-lap races and disable `navigator.serviceWorker.register`. Don't commit that copy.
 
 ## Balance
-- Rival top speed: `lead` in `tdef` = 8800 + 540 per stage (+250 on boss races). A player in 3rd or worse who is far behind gets a 4% catch-up boost.
+- Rival top speed: `lead` in `tdef` = 8600 + 470 per stage (+150 on boss races). A player in 3rd or worse who is far behind gets a 4% catch-up boost. The rough shoulder caps speed at 78%. Breakable roadside obstacles (`s.obs`) slow you to 60%.
 - `tools/sim-campaign.js` plays whole campaigns with a bot (`kid` or `good` skill) and the real reward and shop rules. `tools/sim-races.js` races set ship and upgrade combinations. Both need a copy of index.html that exposes internals as `window.__X` (see the top of each script).
-- Last tuning (2.4.1): a kid-skill bot finishes in 15-18 races with at most 3 losses in a row; a good bot finishes in 9-10.
+- Last tuning (2.5.0, curvy tracks + shoulders): a good bot finishes in about 15 races (a few losses on harder tracks), a kid-skill bot in 25-34.
 
 ## Release
 Bump `CACHE` in `sw.js` and `VERSION` in `index.html`, then commit and push to `main`.
